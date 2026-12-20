@@ -89,9 +89,3 @@ then
   echo "To run EL client you need to provide one of --elClient <geth | nethermind | reth | ethereumjs | besu | erigon>, exiting ...";
   exit;
 fi
-
-if [ ! -n "$JWT_SECRET" ]
-then
-  echo "You need to provide a file containing 32 bytes JWT_SECRET in hex format, exiting ..."
-  exit;
-fi;
