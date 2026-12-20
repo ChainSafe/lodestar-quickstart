@@ -43,6 +43,15 @@ fi
 
 mkdir $dataDir && mkdir $dataDir/lodestar && mkdir $dataDir/geth && mkdir $dataDir/nethermind && mkdir $dataDir/reth && mkdir $dataDir/ethereumjs && mkdir $dataDir/besu && mkdir $dataDir/erigon && mkdir $dataDir/mevboost
 
+if [ -z "$justVC" ] && [ -z "$justMevBoost" ]
+then
+  source "$scriptDir/jwt-secret.sh" || exit 1
+  setup_jwt_secret "$dataDir/jwtsecret" || {
+    echo "Could not prepare $dataDir/jwtsecret, exiting." >&2
+    exit 1
+  }
+fi
+
 if [ -n "$configGitDir" ]
 then
   if [ ! -n "$(ls -A $dataDir/$configGitDir)" ]
@@ -387,7 +396,6 @@ then
   valCmd="$valCmd --builder"
 fi;
 
-echo -n $JWT_SECRET > $dataDir/jwtsecret
 terminalInfo=""
 
 # if we don't have any of the just flags, we need to launch the EL

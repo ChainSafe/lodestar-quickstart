@@ -28,6 +28,21 @@ Look for the .vars file in the folder to see what networks are supported. There 
 1. docker
 2. git
 3. A bash shell
+4. OpenSSL for the Engine API JWT secret
+
+### Engine API authentication
+
+Setup generates a random 32-byte secret in `<dataDir>/jwtsecret` on first use.
+Subsequent runs reuse it, including separate `--justEL` and `--justCL` starts.
+A non-empty `JWT_SECRET` (64 hex digits, optionally prefixed with `0x`) replaces
+the file if the value changes. Stop both clients before rotating the secret.
+New files are owner-only; if a container runs under a different UID,
+grant read access only to the client users. Keep the file private.
+
+**Upgrading from the old default:** stop both clients, move the old `jwtsecret`
+file aside, unset `JWT_SECRET` and rerun setup for both clients with the same
+data directory. Setup refuses the old shared default. Geth now listens on
+loopback for the Engine API; keep this endpoint private for all clients.
 
 ### Example quickstart commands with arguments 
 
